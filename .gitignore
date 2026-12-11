@@ -10,7 +10,6 @@ dist-ssr
 .wrangler
 .output
 .vinxi
+.netlify
 __unconfig*
 todos.json
-
-AGENTS.md

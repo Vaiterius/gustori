@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { cn } from '#/lib/utils'
+import SvgIcon from '#/components/icons/SvgIcon'
+import chevronLeft from '#/components/icons/chevron-left.svg'
+import chevronRight from '#/components/icons/chevron-right.svg'
 
 /**
  * Native swipe collection with desktop arrows. Paged rows fit whole columns using
@@ -75,14 +77,14 @@ export default function ScrollRow({
         {children}
       </ul>
       {[
-        { direction: -1, name: 'left', enabled: edges.left, Icon: ChevronLeft },
+        { direction: -1, name: 'left', enabled: edges.left, icon: chevronLeft },
         {
           direction: 1,
           name: 'right',
           enabled: edges.right,
-          Icon: ChevronRight,
+          icon: chevronRight,
         },
-      ].map(({ direction, name, enabled, Icon }) => (
+      ].map(({ direction, name, enabled, icon }) => (
         <button
           key={name}
           type="button"
@@ -92,7 +94,7 @@ export default function ScrollRow({
           onClick={() => scroll(direction)}
           className={`absolute top-1/2 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-white/80 text-neutral-900 shadow-sm backdrop-blur-md transition-opacity duration-300 hover:opacity-90 focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-0 min-[1025px]:flex ${direction === -1 ? 'left-2' : 'right-2'}`}
         >
-          <Icon aria-hidden="true" className="size-5" strokeWidth={1.5} />
+          <SvgIcon src={icon} />
         </button>
       ))}
     </div>
