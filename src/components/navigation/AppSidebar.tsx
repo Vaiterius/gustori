@@ -18,7 +18,7 @@ export default function AppSidebar() {
         to="/"
         className="flex min-h-11 shrink-0 items-center rounded-xl font-pacifico text-4xl font-normal text-primary focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:outline-none"
       >
-        sapori
+        gustori
       </Link>
       <nav aria-label="Sidebar navigation" className="shrink-0">
         <ul className="space-y-2">

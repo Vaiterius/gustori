@@ -1,4 +1,4 @@
-name: sapori-local
+name: gustori-local
 
 services:
   postgres:

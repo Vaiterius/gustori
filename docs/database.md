@@ -49,7 +49,7 @@ tracked, so previously applied migrations are skipped.
 | `npm run db:down`   | Remove the container/network, retaining the data volume |
 | `npm run db:studio` | Browse the configured database with Drizzle Studio      |
 
-Data lives in the named Docker volume `sapori-local_postgres_data`, including
+Data lives in the named Docker volume `gustori-local_postgres_data`, including
 across container recreation. Do not add `--volumes`/`-v` to `down` unless you intend
 to delete that data. PostgreSQL initialization credentials only take effect on an
 empty volume; editing `.env.local` does not change an existing database password.
@@ -117,7 +117,7 @@ are database fixtures, not login accounts: until auth is connected, the browser
 will show “Not signed in” for viewer state.
 
 The script reads `.env.local`, then `.env`, with exported variables taking
-precedence. It only accepts a local `sapori_dev` database and refuses production
+precedence. It only accepts a local `gustori_dev` database and refuses production
 mode. Replacement runs in a transaction and includes a small relational smoke
 check. Cleanup targets reserved fixture IDs rather than truncating tables;
 unexpected foreign-key references abort and roll back the operation. It looks

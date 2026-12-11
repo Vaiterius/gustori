@@ -11,7 +11,7 @@ export default function Header() {
           to="/"
           className="rounded-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          sapori
+          gustori
         </Link>
       </nav>
     </header>

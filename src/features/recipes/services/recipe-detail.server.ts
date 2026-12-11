@@ -28,8 +28,8 @@ export async function getRecipeDetail(
   if (!content || !canReadRecipe(content, viewerId)) return null
 
   // Drizzle infers this relation as required from recipe.id, but the fork row is optional.
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  const parent = content.fork?.parentRecipe
+  const fork = content.fork as typeof content.fork | null
+  const parent = fork?.parentRecipe
 
   return {
     recipe: {

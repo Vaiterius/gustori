@@ -13,8 +13,8 @@ const target = new URL(process.env.DATABASE_URL)
 assert(
   process.env.NODE_ENV !== 'production' &&
     ['localhost', '127.0.0.1', '[::1]'].includes(target.hostname) &&
-    target.pathname === '/sapori_dev',
-  'This seed only supports the local sapori_dev database',
+    target.pathname === '/gustori_dev',
+  'This seed only supports the local gustori_dev database',
 )
 assert(
   process.argv.slice(2).every((arg) => arg === '--clear'),

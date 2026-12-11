@@ -1,6 +1,6 @@
-# Sapori - AI Agent Design System & Coding Guidelines
+# Gustori - AI Agent Design System & Coding Guidelines
 
-This document serves as the absolute source of truth for the Sapori app's design system, UI patterns, and domain logic. Always reference these rules before writing layout or styling code.
+This document serves as the absolute source of truth for the Gustori app's design system, UI patterns, and domain logic. Always reference these rules before writing layout or styling code.
 
 ## 1. Brand & Aesthetic Core
 

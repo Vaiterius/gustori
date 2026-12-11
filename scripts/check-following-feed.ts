@@ -11,8 +11,8 @@ const target = new URL(process.env.DATABASE_URL)
 assert(
   process.env.NODE_ENV !== 'production' &&
     ['localhost', '127.0.0.1', '[::1]'].includes(target.hostname) &&
-    target.pathname === '/sapori_dev',
-  'Run this check only against local sapori_dev',
+    target.pathname === '/gustori_dev',
+  'Run this check only against local gustori_dev',
 )
 
 const { db } = await import('../src/db')
