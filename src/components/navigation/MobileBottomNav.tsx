@@ -9,7 +9,7 @@ export default function MobileBottomNav() {
     >
       <ul className="flex items-center gap-4">
         <li>
-          <Link to="/" activeOptions={{ exact: true }}>
+          <Link to="/explore" activeOptions={{ exact: true }}>
             Home
           </Link>
         </li>

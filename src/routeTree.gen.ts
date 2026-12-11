@@ -9,8 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
-import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as AppExploreRouteImport } from './routes/_app.explore'
 import { Route as AppFollowingRouteImport } from './routes/_app.following'
 import { Route as AppLibraryRouteImport } from './routes/_app.library'
 import { Route as AppPrivacyPolicyRouteImport } from './routes/_app.privacy-policy'
@@ -27,13 +28,18 @@ import { Route as AppSavedRecipesRouteImport } from './routes/_app.saved.recipes
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AppRecipesRecipeIdSlugRouteImport } from './routes/_app.recipes.$recipeId.$slug'
 
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppRoute = AppRouteImport.update({
   id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AppExploreRoute = AppExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
   getParentRoute: () => AppRoute,
 } as any)
 const AppFollowingRoute = AppFollowingRouteImport.update({
@@ -113,7 +119,8 @@ const AppRecipesRecipeIdSlugRoute = AppRecipesRecipeIdSlugRouteImport.update({
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
+  '/': typeof IndexRoute
+  '/explore': typeof AppExploreRoute
   '/following': typeof AppFollowingRoute
   '/library': typeof AppLibraryRouteWithChildren
   '/privacy-policy': typeof AppPrivacyPolicyRoute
@@ -131,12 +138,13 @@ export interface FileRoutesByFullPath {
   '/recipes/$recipeId/$slug': typeof AppRecipesRecipeIdSlugRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/explore': typeof AppExploreRoute
   '/following': typeof AppFollowingRoute
   '/privacy-policy': typeof AppPrivacyPolicyRoute
   '/profile': typeof AppProfileRoute
   '/settings': typeof AppSettingsRoute
   '/terms-of-use': typeof AppTermsOfUseRoute
-  '/': typeof AppIndexRoute
   '/library/cookbooks': typeof AppLibraryCookbooksRoute
   '/library/recipes': typeof AppLibraryRecipesRoute
   '/saved/cookbooks': typeof AppSavedCookbooksRoute
@@ -148,7 +156,9 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
+  '/_app/explore': typeof AppExploreRoute
   '/_app/following': typeof AppFollowingRoute
   '/_app/library': typeof AppLibraryRouteWithChildren
   '/_app/privacy-policy': typeof AppPrivacyPolicyRoute
@@ -156,7 +166,6 @@ export interface FileRoutesById {
   '/_app/saved': typeof AppSavedRouteWithChildren
   '/_app/settings': typeof AppSettingsRoute
   '/_app/terms-of-use': typeof AppTermsOfUseRoute
-  '/_app/': typeof AppIndexRoute
   '/_app/library/cookbooks': typeof AppLibraryCookbooksRoute
   '/_app/library/recipes': typeof AppLibraryRecipesRoute
   '/_app/saved/cookbooks': typeof AppSavedCookbooksRoute
@@ -170,6 +179,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/explore'
     | '/following'
     | '/library'
     | '/privacy-policy'
@@ -187,12 +197,13 @@ export interface FileRouteTypes {
     | '/recipes/$recipeId/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/'
+    | '/explore'
     | '/following'
     | '/privacy-policy'
     | '/profile'
     | '/settings'
     | '/terms-of-use'
-    | '/'
     | '/library/cookbooks'
     | '/library/recipes'
     | '/saved/cookbooks'
@@ -203,7 +214,9 @@ export interface FileRouteTypes {
     | '/recipes/$recipeId/$slug'
   id:
     | '__root__'
+    | '/'
     | '/_app'
+    | '/_app/explore'
     | '/_app/following'
     | '/_app/library'
     | '/_app/privacy-policy'
@@ -211,7 +224,6 @@ export interface FileRouteTypes {
     | '/_app/saved'
     | '/_app/settings'
     | '/_app/terms-of-use'
-    | '/_app/'
     | '/_app/library/cookbooks'
     | '/_app/library/recipes'
     | '/_app/saved/cookbooks'
@@ -223,12 +235,20 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app': {
       id: '/_app'
       path: ''
@@ -236,11 +256,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/': {
-      id: '/_app/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
+    '/_app/explore': {
+      id: '/_app/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof AppExploreRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/following': {
@@ -384,6 +404,7 @@ const AppSavedRouteWithChildren = AppSavedRoute._addFileChildren(
 )
 
 interface AppRouteChildren {
+  AppExploreRoute: typeof AppExploreRoute
   AppFollowingRoute: typeof AppFollowingRoute
   AppLibraryRoute: typeof AppLibraryRouteWithChildren
   AppPrivacyPolicyRoute: typeof AppPrivacyPolicyRoute
@@ -391,11 +412,11 @@ interface AppRouteChildren {
   AppSavedRoute: typeof AppSavedRouteWithChildren
   AppSettingsRoute: typeof AppSettingsRoute
   AppTermsOfUseRoute: typeof AppTermsOfUseRoute
-  AppIndexRoute: typeof AppIndexRoute
   AppRecipesRecipeIdSlugRoute: typeof AppRecipesRecipeIdSlugRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppExploreRoute: AppExploreRoute,
   AppFollowingRoute: AppFollowingRoute,
   AppLibraryRoute: AppLibraryRouteWithChildren,
   AppPrivacyPolicyRoute: AppPrivacyPolicyRoute,
@@ -403,13 +424,13 @@ const AppRouteChildren: AppRouteChildren = {
   AppSavedRoute: AppSavedRouteWithChildren,
   AppSettingsRoute: AppSettingsRoute,
   AppTermsOfUseRoute: AppTermsOfUseRoute,
-  AppIndexRoute: AppIndexRoute,
   AppRecipesRecipeIdSlugRoute: AppRecipesRecipeIdSlugRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }

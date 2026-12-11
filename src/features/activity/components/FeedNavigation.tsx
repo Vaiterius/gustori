@@ -5,7 +5,7 @@ export default function FeedNavigation() {
     <nav aria-label="Feeds" className="md:hidden">
       <ul className="flex space-x-4">
         <li>
-          <Link to="/" activeOptions={{ exact: true }}>
+          <Link to="/explore" activeOptions={{ exact: true }}>
             Explore
           </Link>
         </li>

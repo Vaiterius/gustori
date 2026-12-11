@@ -5,7 +5,7 @@ This document serves as the absolute source of truth for the Gustori app's desig
 ## 1. Brand & Aesthetic Core
 
 - **Vibe:** Warm, Mediterranean-inspired, inviting, organic, and clean.
-- **Domain Terminology:** Always use the term **"reheat"** (never "fork" or "copy") when referring to adapting a recipe.
+- **Domain Terminology:** In UI copy, always use the term **"reheat"** (never "fork" or "copy") when referring to adapting a recipe. Code and schema call it a "fork".
 - **Tone of Voice:** Hospitable, encouraging, and polite. (e.g., Use _"Let's add some fresh ingredients!"_ rather than _"List is empty"_). I want to write from my own tone of voice so just add in placeholders like "<placeholder text for asking to add ingredients here>"
 
 ## 2. Layout Architecture
@@ -16,7 +16,7 @@ This document serves as the absolute source of truth for the Gustori app's desig
 
 ## 3. Typography
 
-We use two main fonts configured in Tailwind v4 (`src/index.css`):
+We use two main fonts configured in Tailwind v4 (`src/styles.css`):
 
 - **Headings (`font-fraunces`):** Use for recipe titles, major headings (`h1`, `h2`), and editorial moments.
 - **Body & UI (`font-outfit`):** Use for all body text, buttons, inputs, captions, and general UI.
@@ -96,7 +96,7 @@ Standardized pill/tag appearance:
 
 ## 6. Media & Motion
 
-- **Icons (`lucide-react`):** Default to `w-5 h-5` with `strokeWidth={1.5}` for a refined, elegant look.
+- **Icons:** Use the SVG files in `src/components/icons/` via `SvgIcon`, which defaults to `size-5` and inherits the text color. Keep new icons consistent with the existing outline style (stroke width 2).
 - **Images:** Recipe photos must fill their containers nicely: `object-cover rounded-2xl` (unless spanning edge-to-edge on mobile screens).
 - **Animation:** Keep it fluid, not rigid. Use `transition-all duration-300 ease-in-out` for hover states. For modals/drawers, use `duration-500`.
 

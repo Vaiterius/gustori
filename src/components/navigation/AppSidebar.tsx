@@ -15,7 +15,7 @@ export default function AppSidebar() {
   return (
     <aside className="scrollbar-none hidden h-full min-h-0 flex-col gap-8 overflow-y-auto border-r-2 border-neutral-200/60 px-6 py-6 text-neutral-600/90 md:flex">
       <Link
-        to="/"
+        to="/explore"
         className="flex min-h-11 shrink-0 items-center rounded-xl font-pacifico text-4xl font-normal text-primary focus-visible:ring-2 focus-visible:ring-olive focus-visible:ring-offset-2 focus-visible:outline-none"
       >
         gustori
@@ -42,7 +42,7 @@ export default function AppSidebar() {
           </li>
           <li>
             <Link
-              to="/"
+              to="/explore"
               activeOptions={{ exact: true }}
               className={linkClassName}
             >

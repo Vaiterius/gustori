@@ -1,6 +1,6 @@
 # _gustori_ — a social recipe sharing app
 
-<small>_"Flavours" in Italian, often used for the distinct tastes of food, dishes, or ingredients (singular: *sapore*)._</small>
+<!-- <small>_"Flavours" in Italian, often used for the distinct tastes of food, dishes, or ingredients (singular: *sapore*)._</small> -->
 
 ## About
 

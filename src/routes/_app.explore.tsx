@@ -4,9 +4,9 @@ import { Skeleton } from '#/components/ui/skeleton'
 import ScrollRow from '#/components/ui/ScrollRow'
 import PageLayout from '#/components/PageLayout'
 
-export const Route = createFileRoute('/_app/')({ component: HomePage })
+export const Route = createFileRoute('/_app/explore')({ component: ExplorePage })
 
-function HomePage() {
+function ExplorePage() {
   return (
     <PageLayout
       centered
